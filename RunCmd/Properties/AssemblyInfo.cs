@@ -5,11 +5,11 @@ using System.Runtime.InteropServices;
 // 有关程序集的一般信息由以下
 // 控制。更改这些特性值可修改
 // 与程序集关联的信息。
-[assembly: AssemblyTitle("RunCmd")]
-[assembly: AssemblyDescription("")]
+[assembly: AssemblyTitle("PingVortex")]
+[assembly: AssemblyDescription("a tool that auto ping vortex to keep vortex login to dotmatics platform")]
 [assembly: AssemblyConfiguration("")]
-[assembly: AssemblyCompany("")]
-[assembly: AssemblyProduct("RunCmd")]
+[assembly: AssemblyCompany("BeiGene Hongbiao Ma")]
+[assembly: AssemblyProduct("PingVortex")]
 [assembly: AssemblyCopyright("Copyright ©  2025")]
 [assembly: AssemblyTrademark("")]
 [assembly: AssemblyCulture("")]

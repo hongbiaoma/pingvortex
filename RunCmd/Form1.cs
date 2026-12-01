@@ -38,32 +38,103 @@ namespace RunCmd
             int timeoutSec = 60;
             int.TryParse(ConfigurationSettings.AppSettings.Get("timeoutSec"), out timeoutSec);
             String url = "http://localhost:23432/ping.vpy";
+            string exePath = @"C:\Program Files\Dotmatics\Vortex\runtime\bin\javaw.exe";
+            string vortexStartPath = @"C:\Program Files\Dotmatics\Vortex\Vortex.exe";
+            string vortexAutoLoginDotmaticsAppPath = @"C:\ProgramFiles\Dotmatics\Vortex\VortexAutoLoginDotmatics.exe";
+            string autoRunVortex = ConfigurationSettings.AppSettings.Get("autoRunVortex");
+            string autoLoginDotmatics = ConfigurationSettings.AppSettings.Get("autoLoginDotmatics");
             //
             while (true)
             {
-                // send http post to vortex service
-                try
-                {
-                    var request = (HttpWebRequest)WebRequest.Create(url);
-                    request.Method = "GET";
-                    request.Timeout = timeoutSec * 1000;
-                    request.ReadWriteTimeout = timeoutSec * 1000;
-                    using (var response = (HttpWebResponse)request.GetResponse())
-                    using (var stream = new StreamReader(response.GetResponseStream()))
+                //如果没有vortex在运行，则不处理，避免打开vortex后，有很多待登录的操作
+                if (IsRunning(exePath)) { 
+                    // send http post to vortex service
+                    try
                     {
-                        string result = stream.ReadToEnd();
-                        //Console.WriteLine(result);
+                        //
+                        var request = (HttpWebRequest)WebRequest.Create(url);
+                        request.Method = "GET";
+                        request.Timeout = timeoutSec * 1000;
+                        request.ReadWriteTimeout = timeoutSec * 1000;
+                        using (var response = (HttpWebResponse)request.GetResponse())
+                        using (var stream = new StreamReader(response.GetResponseStream()))
+                        {
+                            string result = stream.ReadToEnd();
+                            //Console.WriteLine(result);
+                        }
+                    }catch(Exception ex)
+                    {
+                        //Console.WriteLine(ex.Message);
                     }
-                }catch(Exception ex)
+                }
+                else
                 {
-                    //Console.WriteLine(ex.Message);
+                    if (autoRunVortex.ToUpper().Trim() == "Y")
+                    {
+                        try { 
+                            Process.Start(new ProcessStartInfo
+                            {
+                                FileName = vortexStartPath,
+                                WorkingDirectory = Path.GetDirectoryName(vortexStartPath),
+                                UseShellExecute = true
+                            });
+                            if(autoLoginDotmatics.ToUpper().Trim() == "Y")
+                            {
+                                Thread.Sleep(1000 * 60 * 1);
+                                Process.Start(new ProcessStartInfo
+                                {
+                                    FileName = vortexAutoLoginDotmaticsAppPath,
+                                    WorkingDirectory = Path.GetDirectoryName(vortexAutoLoginDotmaticsAppPath),
+                                    UseShellExecute = true
+                                });
+                            }
+                        }
+                        catch(Exception ex)
+                        {
+
+                        }
+                    }
                 }
                 //
                 Thread.Sleep(1000 * 60 * triggerMin);
             }
         }
-        
 
+        static bool IsRunning(string exePath)
+        {
+            string target = Path.GetFullPath(exePath);
+            Process[] processes = Process.GetProcessesByName("javaw");
+            try
+            {
+                foreach (Process p in processes)
+                {
+                    try
+                    {
+                        // 获取进程的实际可执行文件路径
+                        string processPath = p.MainModule.FileName;
+                        if (string.Equals(processPath, target, StringComparison.OrdinalIgnoreCase)) { 
+                            return true;
+                        }
+                    }
+                    catch (Win32Exception)
+                    {
+                        // 权限不足或位数不匹配时忽略该进程
+                    }
+                    catch (InvalidOperationException)
+                    {
+                        // 进程在读取期间已退出
+                    }
+                }
+                return false;
+            }
+            finally
+            {
+                foreach (Process p in processes)
+                {
+                    p.Dispose();
+                }
+            }
+        }
         private void tsbtnStop_Click(object sender, EventArgs e)
         {
             bgwRunCmd.CancelAsync();
