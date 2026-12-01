@@ -54,8 +54,15 @@ namespace RunCmd
                         //
                         var request = (HttpWebRequest)WebRequest.Create(url);
                         request.Method = "GET";
-                        request.Timeout = timeoutSec * 1000;
-                        request.ReadWriteTimeout = timeoutSec * 1000;
+                        if (timeoutSec > 0) { 
+                            request.Timeout = timeoutSec * 1000;
+                            request.ReadWriteTimeout = timeoutSec * 1000;
+                        }
+                        else
+                        {
+                            request.Timeout = Timeout.Infinite;// -1,无限等待响应头
+                            request.ReadWriteTimeout = Timeout.Infinite;// -1,无限等待读取响应体 
+                        }
                         using (var response = (HttpWebResponse)request.GetResponse())
                         using (var stream = new StreamReader(response.GetResponseStream()))
                         {
