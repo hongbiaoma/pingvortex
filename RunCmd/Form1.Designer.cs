@@ -65,7 +65,7 @@
             this.tsbtnDownloadOpenVortexWS});
             this.tsMain.Location = new System.Drawing.Point(0, 0);
             this.tsMain.Name = "tsMain";
-            this.tsMain.Size = new System.Drawing.Size(934, 27);
+            this.tsMain.Size = new System.Drawing.Size(989, 27);
             this.tsMain.TabIndex = 2;
             this.tsMain.Text = "toolStrip1";
             // 
@@ -129,7 +129,7 @@
             this.btnRun.Location = new System.Drawing.Point(0, 27);
             this.btnRun.Margin = new System.Windows.Forms.Padding(4);
             this.btnRun.Name = "btnRun";
-            this.btnRun.Size = new System.Drawing.Size(934, 173);
+            this.btnRun.Size = new System.Drawing.Size(989, 173);
             this.btnRun.TabIndex = 3;
             this.btnRun.Text = "点我！！！点击后将隐藏到后台工作";
             this.btnRun.UseVisualStyleBackColor = true;
@@ -174,7 +174,7 @@
             // 
             this.AutoScaleDimensions = new System.Drawing.SizeF(8F, 15F);
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
-            this.ClientSize = new System.Drawing.Size(934, 200);
+            this.ClientSize = new System.Drawing.Size(989, 200);
             this.Controls.Add(this.btnRun);
             this.Controls.Add(this.tsMain);
             this.Icon = ((System.Drawing.Icon)(resources.GetObject("$this.Icon")));
