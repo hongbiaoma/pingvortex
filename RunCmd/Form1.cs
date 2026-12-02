@@ -241,7 +241,7 @@ namespace RunCmd
         private void btnRun_Click(object sender, EventArgs e)
         {
             tsbtnRun_Click(sender, e);
-            if (bgwRunCmd.IsBusy) return;
+            //if (bgwRunCmd.IsBusy) return;
             if (ConfigurationSettings.AppSettings.Get("autoHide").ToUpper().Trim() == "Y")
             {
                 this.WindowState = FormWindowState.Minimized;
