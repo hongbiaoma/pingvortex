@@ -58,12 +58,16 @@ namespace RunCmd
             //
             string autoLoginDotmatics = ConfigurationSettings.AppSettings.Get("autoLoginDotmatics");
             //
+            bool vortexWSOpened = false;
+            string autoOpenVortexWS = ConfigurationSettings.AppSettings.Get("autoOpenVortexWS");
+            //
             while (true)
             {
                 // DoWork 中轮询：
                 if (bgwRunCmd.CancellationPending) { e.Cancel = true; return; }
                 //如果没有vortex在运行，则不处理，避免打开vortex后，有很多待登录的操作
-                if (IsRunning(exePath)) { 
+                if (IsRunning(exePath)) {
+                    #region not first run the app
                     // send http post to vortex service
                     try
                     {
@@ -89,9 +93,11 @@ namespace RunCmd
                     {
                         //Console.WriteLine(ex.Message);
                     }
+                    #endregion
                 }
                 else
                 {
+                    #region first run app, open vortex and login
                     if (autoRunVortex.ToUpper().Trim() == "Y")
                     {
                         try { 
@@ -113,6 +119,9 @@ namespace RunCmd
                                     WorkingDirectory = Path.GetDirectoryName(vortexAutoLoginDotmaticsAppPath),
                                     UseShellExecute = true
                                 });
+                                int vortexOpenWSSec = 1;
+                                int.TryParse(ConfigurationSettings.AppSettings.Get("vortexOpenWSSec"), out vortexOpenWSSec);
+                                Thread.Sleep(1000 * vortexOpenWSSec);
                             }
                         }
                         catch(Exception ex)
@@ -120,6 +129,13 @@ namespace RunCmd
 
                         }
                     }
+                    #endregion
+                }
+                //only need run once, but need run after vortex login
+                if ("Y" == autoOpenVortexWS && !vortexWSOpened)
+                {
+                    vortexWSOpened = true;
+                    tsbtnDownloadOpenVortexWS_Click(null, null);
                 }
                 //
                 Thread.Sleep(1000 * 60 * triggerMin);
@@ -225,6 +241,7 @@ namespace RunCmd
         private void btnRun_Click(object sender, EventArgs e)
         {
             tsbtnRun_Click(sender, e);
+            if (bgwRunCmd.IsBusy) return;
             if (ConfigurationSettings.AppSettings.Get("autoHide").ToUpper().Trim() == "Y")
             {
                 this.WindowState = FormWindowState.Minimized;
@@ -283,6 +300,26 @@ namespace RunCmd
                     UseShellExecute = true
                 });
             }
+        }
+
+        private void tsmiExit_Click(object sender, EventArgs e)
+        {
+            this.Close();
+        }
+
+        private void tsbtnDownloadOpenVortexWS_Click(object sender, EventArgs e)
+        {
+            string openVortexWSAppPath = ConfigurationSettings.AppSettings.Get("openVortexWSAppPath");
+            if (null == openVortexWSAppPath || openVortexWSAppPath == "")
+            {
+                openVortexWSAppPath = Application.StartupPath + "\\openVortexWSAppPath.cmd";
+            }
+            Process.Start(new ProcessStartInfo
+            {
+                FileName = openVortexWSAppPath,
+                WorkingDirectory = Path.GetDirectoryName(openVortexWSAppPath),
+                UseShellExecute = true
+            });
         }
     }
 }

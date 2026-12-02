@@ -41,6 +41,8 @@
             this.btnRun = new System.Windows.Forms.Button();
             this.tsbtnRunVortex = new System.Windows.Forms.ToolStripButton();
             this.tsbtnRunAutoLogin = new System.Windows.Forms.ToolStripButton();
+            this.tsmiExit = new System.Windows.Forms.ToolStripMenuItem();
+            this.tsbtnDownloadOpenVortexWS = new System.Windows.Forms.ToolStripButton();
             this.tsMain.SuspendLayout();
             this.niMs.SuspendLayout();
             this.SuspendLayout();
@@ -59,10 +61,11 @@
             this.tsbtnStop,
             this.tsbtnAbout,
             this.tsbtnRunVortex,
-            this.tsbtnRunAutoLogin});
+            this.tsbtnRunAutoLogin,
+            this.tsbtnDownloadOpenVortexWS});
             this.tsMain.Location = new System.Drawing.Point(0, 0);
             this.tsMain.Name = "tsMain";
-            this.tsMain.Size = new System.Drawing.Size(680, 27);
+            this.tsMain.Size = new System.Drawing.Size(934, 27);
             this.tsMain.TabIndex = 2;
             this.tsMain.Text = "toolStrip1";
             // 
@@ -95,6 +98,8 @@
             // 
             // niMain
             // 
+            this.niMain.BalloonTipText = "隐藏到托盘区域了";
+            this.niMain.BalloonTipTitle = "PingVortex工具";
             this.niMain.ContextMenuStrip = this.niMs;
             this.niMain.Icon = ((System.Drawing.Icon)(resources.GetObject("niMain.Icon")));
             this.niMain.Text = "PingVortex工具";
@@ -105,9 +110,10 @@
             // 
             this.niMs.ImageScalingSize = new System.Drawing.Size(20, 20);
             this.niMs.Items.AddRange(new System.Windows.Forms.ToolStripItem[] {
-            this.tsmiDisplay});
+            this.tsmiDisplay,
+            this.tsmiExit});
             this.niMs.Name = "niMs";
-            this.niMs.Size = new System.Drawing.Size(109, 28);
+            this.niMs.Size = new System.Drawing.Size(109, 52);
             // 
             // tsmiDisplay
             // 
@@ -123,7 +129,7 @@
             this.btnRun.Location = new System.Drawing.Point(0, 27);
             this.btnRun.Margin = new System.Windows.Forms.Padding(4);
             this.btnRun.Name = "btnRun";
-            this.btnRun.Size = new System.Drawing.Size(680, 173);
+            this.btnRun.Size = new System.Drawing.Size(934, 173);
             this.btnRun.TabIndex = 3;
             this.btnRun.Text = "点我！！！点击后将隐藏到后台工作";
             this.btnRun.UseVisualStyleBackColor = true;
@@ -147,11 +153,28 @@
             this.tsbtnRunAutoLogin.Text = "登录Dotmatics";
             this.tsbtnRunAutoLogin.Click += new System.EventHandler(this.tsbtnRunAutoLogin_Click);
             // 
+            // tsmiExit
+            // 
+            this.tsmiExit.Name = "tsmiExit";
+            this.tsmiExit.Size = new System.Drawing.Size(108, 24);
+            this.tsmiExit.Text = "关闭";
+            this.tsmiExit.Click += new System.EventHandler(this.tsmiExit_Click);
+            // 
+            // tsbtnDownloadOpenVortexWS
+            // 
+            this.tsbtnDownloadOpenVortexWS.Image = ((System.Drawing.Image)(resources.GetObject("tsbtnDownloadOpenVortexWS.Image")));
+            this.tsbtnDownloadOpenVortexWS.ImageTransparentColor = System.Drawing.Color.Magenta;
+            this.tsbtnDownloadOpenVortexWS.Name = "tsbtnDownloadOpenVortexWS";
+            this.tsbtnDownloadOpenVortexWS.Size = new System.Drawing.Size(202, 24);
+            this.tsbtnDownloadOpenVortexWS.Text = "下载并打开Vortex工作区";
+            this.tsbtnDownloadOpenVortexWS.ToolTipText = "从Outlook中下载Vortex的工作区文件，并打开";
+            this.tsbtnDownloadOpenVortexWS.Click += new System.EventHandler(this.tsbtnDownloadOpenVortexWS_Click);
+            // 
             // FmMain
             // 
             this.AutoScaleDimensions = new System.Drawing.SizeF(8F, 15F);
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
-            this.ClientSize = new System.Drawing.Size(680, 200);
+            this.ClientSize = new System.Drawing.Size(934, 200);
             this.Controls.Add(this.btnRun);
             this.Controls.Add(this.tsMain);
             this.Icon = ((System.Drawing.Icon)(resources.GetObject("$this.Icon")));
@@ -182,6 +205,8 @@
         private System.Windows.Forms.Button btnRun;
         private System.Windows.Forms.ToolStripButton tsbtnRunVortex;
         private System.Windows.Forms.ToolStripButton tsbtnRunAutoLogin;
+        private System.Windows.Forms.ToolStripMenuItem tsmiExit;
+        private System.Windows.Forms.ToolStripButton tsbtnDownloadOpenVortexWS;
     }
 }
 
