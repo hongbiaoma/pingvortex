@@ -103,7 +103,9 @@ namespace RunCmd
                             });
                             if(autoLoginDotmatics.ToUpper().Trim() == "Y")
                             {
-                                Thread.Sleep(1000 * 60 * 1);
+                                int vortexOpenLoginSec = 1;
+                                int.TryParse(ConfigurationSettings.AppSettings.Get("vortexOpenLoginSec"), out vortexOpenLoginSec);
+                                Thread.Sleep(1000 * vortexOpenLoginSec);
                                 //
                                 Process.Start(new ProcessStartInfo
                                 {
@@ -233,6 +235,54 @@ namespace RunCmd
         private void bgwRunCmd_RunWorkerCompleted(object sender, RunWorkerCompletedEventArgs e)
         {
             //MessageBox.Show("task stop.");
+        }
+
+        private void tsbtnRunVortex_Click(object sender, EventArgs e)
+        {
+            string exePath = @"C:\Program Files\Dotmatics\Vortex\runtime\bin\javaw.exe";
+            string vortexStartPath = @"C:\Program Files\Dotmatics\Vortex\Vortex.exe";
+            if (IsRunning(exePath))
+            {
+                MessageBox.Show("Vortex已在运行");
+                return;
+            }
+            Process.Start(new ProcessStartInfo
+            {
+                FileName = vortexStartPath,
+                WorkingDirectory = Path.GetDirectoryName(vortexStartPath),
+                UseShellExecute = true
+            });
+        }
+
+        private void tsbtnRunAutoLogin_Click(object sender, EventArgs e)
+        {
+            string exePath = @"C:\Program Files\Dotmatics\Vortex\runtime\bin\javaw.exe";
+            if (!IsRunning(exePath))
+            {
+                DialogResult dialogResult = MessageBox.Show("Vortex并没有运行，要打开Vortex并登录吗","是否运行Vortex",MessageBoxButtons.YesNo);
+                if(dialogResult == DialogResult.Yes)
+                {
+                    tsbtnRunVortex_Click(null, null);
+                }
+                else
+                {
+                    return;
+                }
+            }
+            else
+            {
+                string vortexAutoLoginDotmaticsAppPath = ConfigurationSettings.AppSettings.Get("vortexAutoLoginDotmaticsAppPath");
+                if (null == vortexAutoLoginDotmaticsAppPath || vortexAutoLoginDotmaticsAppPath == "")
+                {
+                    vortexAutoLoginDotmaticsAppPath = Application.StartupPath + "\\VortexAutoLoginDotmatics.exe";
+                }
+                Process.Start(new ProcessStartInfo
+                {
+                    FileName = vortexAutoLoginDotmaticsAppPath,
+                    WorkingDirectory = Path.GetDirectoryName(vortexAutoLoginDotmaticsAppPath),
+                    UseShellExecute = true
+                });
+            }
         }
     }
 }

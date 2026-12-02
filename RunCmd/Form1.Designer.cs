@@ -39,6 +39,8 @@
             this.niMs = new System.Windows.Forms.ContextMenuStrip(this.components);
             this.tsmiDisplay = new System.Windows.Forms.ToolStripMenuItem();
             this.btnRun = new System.Windows.Forms.Button();
+            this.tsbtnRunVortex = new System.Windows.Forms.ToolStripButton();
+            this.tsbtnRunAutoLogin = new System.Windows.Forms.ToolStripButton();
             this.tsMain.SuspendLayout();
             this.niMs.SuspendLayout();
             this.SuspendLayout();
@@ -55,10 +57,12 @@
             this.tsMain.Items.AddRange(new System.Windows.Forms.ToolStripItem[] {
             this.tsbtnRun,
             this.tsbtnStop,
-            this.tsbtnAbout});
+            this.tsbtnAbout,
+            this.tsbtnRunVortex,
+            this.tsbtnRunAutoLogin});
             this.tsMain.Location = new System.Drawing.Point(0, 0);
             this.tsMain.Name = "tsMain";
-            this.tsMain.Size = new System.Drawing.Size(707, 27);
+            this.tsMain.Size = new System.Drawing.Size(680, 27);
             this.tsMain.TabIndex = 2;
             this.tsMain.Text = "toolStrip1";
             // 
@@ -117,23 +121,41 @@
             this.btnRun.Dock = System.Windows.Forms.DockStyle.Fill;
             this.btnRun.Font = new System.Drawing.Font("宋体", 21.75F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(134)));
             this.btnRun.Location = new System.Drawing.Point(0, 27);
-            this.btnRun.Margin = new System.Windows.Forms.Padding(4, 4, 4, 4);
+            this.btnRun.Margin = new System.Windows.Forms.Padding(4);
             this.btnRun.Name = "btnRun";
-            this.btnRun.Size = new System.Drawing.Size(707, 173);
+            this.btnRun.Size = new System.Drawing.Size(680, 173);
             this.btnRun.TabIndex = 3;
             this.btnRun.Text = "点我！！！点击后将隐藏到后台工作";
             this.btnRun.UseVisualStyleBackColor = true;
             this.btnRun.Click += new System.EventHandler(this.btnRun_Click);
             // 
+            // tsbtnRunVortex
+            // 
+            this.tsbtnRunVortex.Image = ((System.Drawing.Image)(resources.GetObject("tsbtnRunVortex.Image")));
+            this.tsbtnRunVortex.ImageTransparentColor = System.Drawing.Color.Magenta;
+            this.tsbtnRunVortex.Name = "tsbtnRunVortex";
+            this.tsbtnRunVortex.Size = new System.Drawing.Size(112, 24);
+            this.tsbtnRunVortex.Text = "打开Vortex";
+            this.tsbtnRunVortex.Click += new System.EventHandler(this.tsbtnRunVortex_Click);
+            // 
+            // tsbtnRunAutoLogin
+            // 
+            this.tsbtnRunAutoLogin.Image = ((System.Drawing.Image)(resources.GetObject("tsbtnRunAutoLogin.Image")));
+            this.tsbtnRunAutoLogin.ImageTransparentColor = System.Drawing.Color.Magenta;
+            this.tsbtnRunAutoLogin.Name = "tsbtnRunAutoLogin";
+            this.tsbtnRunAutoLogin.Size = new System.Drawing.Size(137, 24);
+            this.tsbtnRunAutoLogin.Text = "登录Dotmatics";
+            this.tsbtnRunAutoLogin.Click += new System.EventHandler(this.tsbtnRunAutoLogin_Click);
+            // 
             // FmMain
             // 
             this.AutoScaleDimensions = new System.Drawing.SizeF(8F, 15F);
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
-            this.ClientSize = new System.Drawing.Size(707, 200);
+            this.ClientSize = new System.Drawing.Size(680, 200);
             this.Controls.Add(this.btnRun);
             this.Controls.Add(this.tsMain);
             this.Icon = ((System.Drawing.Icon)(resources.GetObject("$this.Icon")));
-            this.Margin = new System.Windows.Forms.Padding(4, 4, 4, 4);
+            this.Margin = new System.Windows.Forms.Padding(4);
             this.Name = "FmMain";
             this.Text = "Vortex Ping 工具";
             this.TopMost = true;
@@ -158,6 +180,8 @@
         private System.Windows.Forms.ContextMenuStrip niMs;
         private System.Windows.Forms.ToolStripMenuItem tsmiDisplay;
         private System.Windows.Forms.Button btnRun;
+        private System.Windows.Forms.ToolStripButton tsbtnRunVortex;
+        private System.Windows.Forms.ToolStripButton tsbtnRunAutoLogin;
     }
 }
 
