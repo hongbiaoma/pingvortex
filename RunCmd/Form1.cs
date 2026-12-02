@@ -24,6 +24,11 @@ namespace RunCmd
 
         private void tsbtnRun_Click(object sender, EventArgs e)
         {
+            if (bgwRunCmd.IsBusy)
+            {
+                MessageBox.Show("命令正在执行中，请稍候");
+                return;
+            }
             bgwRunCmd.RunWorkerAsync();
             //
             tsbtnRun.Enabled = false;
@@ -37,15 +42,26 @@ namespace RunCmd
             int.TryParse(ConfigurationSettings.AppSettings.Get("triggerMin"), out triggerMin);
             int timeoutSec = 60;
             int.TryParse(ConfigurationSettings.AppSettings.Get("timeoutSec"), out timeoutSec);
+            //
             String url = "http://localhost:23432/ping.vpy";
             string exePath = @"C:\Program Files\Dotmatics\Vortex\runtime\bin\javaw.exe";
             string vortexStartPath = @"C:\Program Files\Dotmatics\Vortex\Vortex.exe";
-            string vortexAutoLoginDotmaticsAppPath = @"C:\ProgramFiles\Dotmatics\Vortex\VortexAutoLoginDotmatics.exe";
+            //
+            //string vortexAutoLoginDotmaticsAppPath = @"C:\ProgramFiles\Dotmatics\Vortex\VortexAutoLoginDotmatics.exe";
+            string vortexAutoLoginDotmaticsAppPath = ConfigurationSettings.AppSettings.Get("vortexAutoLoginDotmaticsAppPath");
+            if(null == vortexAutoLoginDotmaticsAppPath || vortexAutoLoginDotmaticsAppPath == "")
+            {
+                vortexAutoLoginDotmaticsAppPath = Application.StartupPath + "\\VortexAutoLoginDotmatics.exe";
+            }
+            //
             string autoRunVortex = ConfigurationSettings.AppSettings.Get("autoRunVortex");
+            //
             string autoLoginDotmatics = ConfigurationSettings.AppSettings.Get("autoLoginDotmatics");
             //
             while (true)
             {
+                // DoWork 中轮询：
+                if (bgwRunCmd.CancellationPending) { e.Cancel = true; return; }
                 //如果没有vortex在运行，则不处理，避免打开vortex后，有很多待登录的操作
                 if (IsRunning(exePath)) { 
                     // send http post to vortex service
@@ -88,6 +104,7 @@ namespace RunCmd
                             if(autoLoginDotmatics.ToUpper().Trim() == "Y")
                             {
                                 Thread.Sleep(1000 * 60 * 1);
+                                //
                                 Process.Start(new ProcessStartInfo
                                 {
                                     FileName = vortexAutoLoginDotmaticsAppPath,
@@ -161,7 +178,8 @@ namespace RunCmd
         {
             tsbtnStop.Enabled = false;
             niMain.Visible = true;
-            if(ConfigurationSettings.AppSettings.Get("autoRun").ToUpper().Trim() == "Y")
+            bgwRunCmd.WorkerSupportsCancellation = true;  // 初始化时设置
+            if (ConfigurationSettings.AppSettings.Get("autoRun").ToUpper().Trim() == "Y")
             {
                 btnRun_Click(sender, e);
             }
@@ -187,7 +205,7 @@ namespace RunCmd
 
         private void tsmiDisplay_Click(object sender, EventArgs e)
         {
-
+            niMain_MouseDoubleClick(null, null);
         }
 
         private void niMain_MouseDoubleClick(object sender, MouseEventArgs e)
@@ -210,6 +228,11 @@ namespace RunCmd
                 this.WindowState = FormWindowState.Minimized;
                 this.ShowInTaskbar = false;
             }
+        }
+
+        private void bgwRunCmd_RunWorkerCompleted(object sender, RunWorkerCompletedEventArgs e)
+        {
+            //MessageBox.Show("task stop.");
         }
     }
 }

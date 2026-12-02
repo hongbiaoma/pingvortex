@@ -3,7 +3,7 @@ Microsoft Visual Studio Solution File, Format Version 12.00
 # Visual Studio Version 17
 VisualStudioVersion = 17.3.32819.101
 MinimumVisualStudioVersion = 10.0.40219.1
-Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "RunCmd", "RunCmd.csproj", "{6CE2171A-2A3D-43B4-91CD-9058B6F00562}"
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "PingVortex", "PingVortex.csproj", "{6CE2171A-2A3D-43B4-91CD-9058B6F00562}"
 EndProject
 Global
 	GlobalSection(SolutionConfigurationPlatforms) = preSolution

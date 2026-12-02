@@ -47,16 +47,18 @@
             // 
             this.bgwRunCmd.WorkerSupportsCancellation = true;
             this.bgwRunCmd.DoWork += new System.ComponentModel.DoWorkEventHandler(this.bgwRunCmd_DoWork);
+            this.bgwRunCmd.RunWorkerCompleted += new System.ComponentModel.RunWorkerCompletedEventHandler(this.bgwRunCmd_RunWorkerCompleted);
             // 
             // tsMain
             // 
+            this.tsMain.ImageScalingSize = new System.Drawing.Size(20, 20);
             this.tsMain.Items.AddRange(new System.Windows.Forms.ToolStripItem[] {
             this.tsbtnRun,
             this.tsbtnStop,
             this.tsbtnAbout});
             this.tsMain.Location = new System.Drawing.Point(0, 0);
             this.tsMain.Name = "tsMain";
-            this.tsMain.Size = new System.Drawing.Size(530, 25);
+            this.tsMain.Size = new System.Drawing.Size(707, 27);
             this.tsMain.TabIndex = 2;
             this.tsMain.Text = "toolStrip1";
             // 
@@ -65,7 +67,7 @@
             this.tsbtnRun.Image = ((System.Drawing.Image)(resources.GetObject("tsbtnRun.Image")));
             this.tsbtnRun.ImageTransparentColor = System.Drawing.Color.Magenta;
             this.tsbtnRun.Name = "tsbtnRun";
-            this.tsbtnRun.Size = new System.Drawing.Size(113, 22);
+            this.tsbtnRun.Size = new System.Drawing.Size(139, 24);
             this.tsbtnRun.Text = "运行CMD（&R）";
             this.tsbtnRun.Click += new System.EventHandler(this.tsbtnRun_Click);
             // 
@@ -74,7 +76,7 @@
             this.tsbtnStop.Image = ((System.Drawing.Image)(resources.GetObject("tsbtnStop.Image")));
             this.tsbtnStop.ImageTransparentColor = System.Drawing.Color.Magenta;
             this.tsbtnStop.Name = "tsbtnStop";
-            this.tsbtnStop.Size = new System.Drawing.Size(112, 22);
+            this.tsbtnStop.Size = new System.Drawing.Size(138, 24);
             this.tsbtnStop.Text = "停止CMD（&S）";
             this.tsbtnStop.Click += new System.EventHandler(this.tsbtnStop_Click);
             // 
@@ -83,28 +85,30 @@
             this.tsbtnAbout.Image = ((System.Drawing.Image)(resources.GetObject("tsbtnAbout.Image")));
             this.tsbtnAbout.ImageTransparentColor = System.Drawing.Color.Magenta;
             this.tsbtnAbout.Name = "tsbtnAbout";
-            this.tsbtnAbout.Size = new System.Drawing.Size(84, 22);
+            this.tsbtnAbout.Size = new System.Drawing.Size(104, 24);
             this.tsbtnAbout.Text = "关于（&A）";
             this.tsbtnAbout.Click += new System.EventHandler(this.tsbtnAbout_Click);
             // 
             // niMain
             // 
             this.niMain.ContextMenuStrip = this.niMs;
-            this.niMain.Text = "上传数据工具";
+            this.niMain.Icon = ((System.Drawing.Icon)(resources.GetObject("niMain.Icon")));
+            this.niMain.Text = "PingVortex工具";
             this.niMain.Visible = true;
             this.niMain.MouseDoubleClick += new System.Windows.Forms.MouseEventHandler(this.niMain_MouseDoubleClick);
             // 
             // niMs
             // 
+            this.niMs.ImageScalingSize = new System.Drawing.Size(20, 20);
             this.niMs.Items.AddRange(new System.Windows.Forms.ToolStripItem[] {
             this.tsmiDisplay});
             this.niMs.Name = "niMs";
-            this.niMs.Size = new System.Drawing.Size(101, 26);
+            this.niMs.Size = new System.Drawing.Size(109, 28);
             // 
             // tsmiDisplay
             // 
             this.tsmiDisplay.Name = "tsmiDisplay";
-            this.tsmiDisplay.Size = new System.Drawing.Size(100, 22);
+            this.tsmiDisplay.Size = new System.Drawing.Size(108, 24);
             this.tsmiDisplay.Text = "显示";
             this.tsmiDisplay.Click += new System.EventHandler(this.tsmiDisplay_Click);
             // 
@@ -112,9 +116,10 @@
             // 
             this.btnRun.Dock = System.Windows.Forms.DockStyle.Fill;
             this.btnRun.Font = new System.Drawing.Font("宋体", 21.75F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(134)));
-            this.btnRun.Location = new System.Drawing.Point(0, 25);
+            this.btnRun.Location = new System.Drawing.Point(0, 27);
+            this.btnRun.Margin = new System.Windows.Forms.Padding(4, 4, 4, 4);
             this.btnRun.Name = "btnRun";
-            this.btnRun.Size = new System.Drawing.Size(530, 135);
+            this.btnRun.Size = new System.Drawing.Size(707, 173);
             this.btnRun.TabIndex = 3;
             this.btnRun.Text = "点我！！！点击后将隐藏到后台工作";
             this.btnRun.UseVisualStyleBackColor = true;
@@ -122,11 +127,13 @@
             // 
             // FmMain
             // 
-            this.AutoScaleDimensions = new System.Drawing.SizeF(6F, 12F);
+            this.AutoScaleDimensions = new System.Drawing.SizeF(8F, 15F);
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
-            this.ClientSize = new System.Drawing.Size(530, 160);
+            this.ClientSize = new System.Drawing.Size(707, 200);
             this.Controls.Add(this.btnRun);
             this.Controls.Add(this.tsMain);
+            this.Icon = ((System.Drawing.Icon)(resources.GetObject("$this.Icon")));
+            this.Margin = new System.Windows.Forms.Padding(4, 4, 4, 4);
             this.Name = "FmMain";
             this.Text = "Vortex Ping 工具";
             this.TopMost = true;
